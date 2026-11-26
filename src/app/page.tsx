@@ -32,6 +32,11 @@ export default function Home() {
       description: 'Calcula precios de retail informático por categoría de producto.',
       href: '/price-margin',
     },
+    {
+      title: 'Generador de Códigos QR',
+      description: 'Crea códigos QR personalizados y descárgalos como imagen PNG.',
+      href: '/qr-generator',
+    },
     // {
     //   title: 'Convertidor de Bases',
     //   description: 'Convierte números entre diferentes bases numéricas.',
