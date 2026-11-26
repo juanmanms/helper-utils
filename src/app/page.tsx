@@ -37,6 +37,11 @@ export default function Home() {
       description: 'Crea códigos QR personalizados y descárgalos como imagen PNG.',
       href: '/qr-generator',
     },
+    {
+      title: 'Gestión de QR dinámicos',
+      description: 'Crea QR editables y cambia sus destinos sin volver a imprimirlos.',
+      href: '/qr-manager',
+    },
     // {
     //   title: 'Convertidor de Bases',
     //   description: 'Convierte números entre diferentes bases numéricas.',
