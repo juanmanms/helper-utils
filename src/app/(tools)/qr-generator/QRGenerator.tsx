@@ -48,6 +48,29 @@ const QRGenerator: React.FC = () => {
     link.click();
   };
 
+  const downloadSVG = async () => {
+    if (!value.trim()) return;
+
+    try {
+      const svg = await QRCode.toString(value, {
+        type: 'svg',
+        width: size,
+        margin,
+        errorCorrectionLevel: errorCorrection,
+        color: {
+          dark: foreground,
+          light: '#00000000',
+        },
+      });
+      const link = document.createElement('a');
+      link.download = 'codigo-qr.svg';
+      link.href = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      link.click();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'No se pudo generar el SVG');
+    }
+  };
+
   return (
     <div className="min-h-[calc(100vh-10rem)] flex items-center justify-center">
       <div className="w-full max-w-5xl bg-white p-6 md:p-8 rounded-lg shadow-lg">
@@ -158,14 +181,24 @@ const QRGenerator: React.FC = () => {
                 <p className="text-sm text-gray-500">Introduce contenido para generar el QR</p>
               )}
             </div>
-            <button
-              type="button"
-              onClick={downloadQR}
-              disabled={!value.trim()}
-              className="mt-4 w-full px-4 py-3 rounded-md bg-blue-600 text-white font-medium hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed"
-            >
-              Descargar PNG
-            </button>
+            <div className="mt-4 flex w-full flex-col gap-2">
+              <button
+                type="button"
+                onClick={downloadQR}
+                disabled={!value.trim()}
+                className="w-full rounded-md bg-blue-600 px-4 py-3 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-300"
+              >
+                Descargar PNG
+              </button>
+              <button
+                type="button"
+                onClick={downloadSVG}
+                disabled={!value.trim()}
+                className="w-full rounded-md border border-blue-600 px-4 py-3 font-medium text-blue-700 hover:bg-blue-50 disabled:cursor-not-allowed disabled:border-gray-300 disabled:text-gray-400"
+              >
+                Descargar SVG transparente
+              </button>
+            </div>
           </div>
         </div>
       </div>

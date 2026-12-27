@@ -85,6 +85,7 @@ function DynamicQrCard({
   const [label, setLabel] = useState(qrCode.label);
   const [destination, setDestination] = useState(qrCode.destination);
   const [qrImage, setQrImage] = useState('');
+  const [qrSvg, setQrSvg] = useState('');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -103,6 +104,17 @@ function DynamicQrCard({
       .then(setQrImage)
       .catch((reason: unknown) => {
         setError(reason instanceof Error ? reason.message : 'No se pudo generar la imagen QR.');
+      });
+    QRCode.toString(shortUrl, {
+      type: 'svg',
+      width: 240,
+      margin: 2,
+      errorCorrectionLevel: 'M',
+      color: { light: '#00000000' },
+    })
+      .then(setQrSvg)
+      .catch((reason: unknown) => {
+        setError(reason instanceof Error ? reason.message : 'No se pudo generar el SVG.');
       });
   }, [shortUrl]);
 
@@ -155,13 +167,24 @@ function DynamicQrCard({
           </div>
         )}
         {qrImage && (
-          <a
-            href={qrImage}
-            download={`qr-${qrCode.code}.png`}
-            className="text-sm font-medium text-blue-700 hover:underline"
-          >
-            Descargar PNG
-          </a>
+          <div className="flex flex-col items-center gap-1">
+            <a
+              href={qrImage}
+              download={`qr-${qrCode.code}.png`}
+              className="text-sm font-medium text-blue-700 hover:underline"
+            >
+              Descargar PNG
+            </a>
+            {qrSvg && (
+              <a
+                href={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(qrSvg)}`}
+                download={`qr-${qrCode.code}.svg`}
+                className="text-sm font-medium text-blue-700 hover:underline"
+              >
+                Descargar SVG transparente
+              </a>
+            )}
+          </div>
         )}
       </div>
 
